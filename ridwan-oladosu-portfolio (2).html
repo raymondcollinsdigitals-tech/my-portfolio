@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridwan Oladosu — Ghostwriter & Book Marketing Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink:       #0F0E0C;
+  --ink-soft:  #2C2A26;
+  --paper:     #FAF7F2;
+  --paper-2:   #F2EDE4;
+  --amber:     #C8882A;
+  --amber-lt:  #E8B96A;
+  --amber-dk:  #8B5E14;
+  --forest:    #2D4A35;
+  --dust:      #9A8E7E;
+  --divider:   rgba(200,136,42,0.18);
+  --white:     #FFFFFF;
+  --shadow:    0 20px 60px rgba(15,14,12,0.12);
+  --shadow-sm: 0 4px 20px rgba(15,14,12,0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 2px; }
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--divider);
+  transition: box-shadow 0.3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 30px rgba(15,14,12,0.08); }
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--amber); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dust);
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  transition: color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--amber);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  padding: 0.55rem 1.4rem !important;
+  border-radius: 4px;
+  font-weight: 600 !important;
+  transition: background 0.3s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--amber) !important; color: white !important; }
+
+/* hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s; }
+
+/* ===== HERO ===== */
+#home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: 100px 6% 60px;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* big decorative letter */
+#home::before {
+  content: '"';
+  position: absolute;
+  top: 50px; right: 4%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(280px, 30vw, 420px);
+  color: rgba(200,136,42,0.06);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.6rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 28px; height: 1px;
+  background: var(--amber);
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.hero-h1 em { font-style: italic; color: var(--amber); }
+.hero-h1 .underline-word {
+  position: relative;
+  display: inline-block;
+}
+.hero-h1 .underline-word::after {
+  content: '';
+  position: absolute; bottom: 2px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  border-radius: 2px;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--dust);
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-cta-row { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+
+.btn-ink {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.95rem 2.4rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+  transition: all 0.3s;
+  box-shadow: 0 6px 24px rgba(15,14,12,0.2);
+}
+.btn-ink:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,136,42,0.3); }
+
+.btn-ghost {
+  display: inline-block;
+  border: 1.5px solid var(--divider);
+  color: var(--ink-soft);
+  padding: 0.9rem 2rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--divider);
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.hero-stat-label { font-size: 0.78rem; color: var(--dust); margin-top: 3px; font-weight: 400; }
+
+/* Hero right — books visual */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; align-items: center;
+}
+
+.books-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.books-main-img {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.books-main-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 8s ease;
+}
+.books-main-img:hover img { transform: scale(1.04); }
+
+.books-overlay-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,14,12,0.65) 0%, transparent 55%);
+  border-radius: 16px;
+}
+
+.books-caption {
+  position: absolute;
+  bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+  color: rgba(250,247,242,0.9);
+  font-size: 0.82rem;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+}
+
+/* floating card */
+.float-card {
+  position: absolute;
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  box-shadow: var(--shadow);
+  border-left: 3px solid var(--amber);
+  min-width: 160px;
+}
+.float-card-1 { bottom: 30px; left: -40px; }
+.float-card-2 { top: 40px; right: -40px; }
+
+.fc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--amber); line-height: 1;
+}
+.fc-label { font-size: 0.72rem; color: var(--dust); margin-top: 2px; font-weight: 500; }
+
+/* deco corner */
+.deco-corner {
+  position: absolute;
+  width: 50px; height: 50px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+  top: -10px; left: -10px;
+  border-radius: 4px 0 0 0;
+}
+.deco-corner-br {
+  border-top: none; border-left: none;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+  top: auto; left: auto;
+  bottom: -10px; right: -10px;
+  border-radius: 0 0 4px 0;
+}
+
+/* ===== SECTION COMMONS ===== */
+section { padding: 100px 6%; }
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.9rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-label::before { content: '✦'; font-size: 0.6rem; }
+
+.section-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+.section-h2 em { font-style: italic; color: var(--amber); }
+
+.section-sub {
+  font-size: 0.97rem;
+  color: var(--dust);
+  line-height: 1.8;
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* ===== ABOUT ===== */
+#about { background: var(--ink); }
+#about .section-h2 { color: var(--paper); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+  align-items: center;
+}
+
+.about-img-col { position: relative; }
+
+.about-img-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  border: 1px solid rgba(200,136,42,0.25);
+}
+.about-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  filter: sepia(15%) contrast(1.05);
+}
+
+.about-quote-badge {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  background: var(--amber);
+  color: white;
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  max-width: 200px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+}
+
+.about-text .section-sub { color: rgba(250,247,242,0.65); max-width: 100%; }
+.about-text p {
+  color: rgba(250,247,242,0.65);
+  line-height: 1.9;
+  font-size: 0.97rem;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.about-text p strong { color: var(--amber-lt); font-weight: 600; }
+
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.pillar {
+  border: 1px solid rgba(200,136,42,0.2);
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+.pillar-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.pillar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--paper); margin-bottom: 0.3rem;
+}
+.pillar-desc { font-size: 0.8rem; color: rgba(250,247,242,0.45); line-height: 1.5; }
+
+/* ===== SERVICES ===== */
+#services { background: var(--paper-2); }
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.pkg-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.4rem 2rem;
+  border: 1px solid var(--divider);
+  position: relative;
+  transition: all 0.4s;
+  overflow: hidden;
+}
+.pkg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--divider);
+  transition: background 0.4s;
+}
+.pkg-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.pkg-card:hover::before { background: var(--amber); }
+
+.pkg-card.featured {
+  background: var(--ink);
+  border-color: transparent;
+}
+.pkg-card.featured::before { background: var(--amber); }
+.pkg-card.featured .pkg-name { color: var(--paper); }
+.pkg-card.featured .pkg-tagline { color: rgba(250,247,242,0.5); }
+.pkg-card.featured .pkg-price { color: var(--amber-lt); }
+.pkg-card.featured .pkg-period { color: rgba(250,247,242,0.4); }
+.pkg-card.featured .pkg-divider { border-color: rgba(255,255,255,0.1); }
+.pkg-card.featured .pkg-item { color: rgba(250,247,242,0.75); }
+.pkg-card.featured .pkg-item::before { color: var(--amber); }
+
+.pkg-badge {
+  display: inline-block;
+  background: var(--amber);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+}
+
+.pkg-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.4rem;
+}
+.pkg-tagline { font-size: 0.82rem; color: var(--dust); margin-bottom: 1.5rem; line-height: 1.5; }
+.pkg-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--ink);
+  line-height: 1;
+}
+.pkg-period { font-size: 0.78rem; color: var(--dust); margin-top: 0.2rem; }
+.pkg-divider { border: none; border-top: 1px solid var(--divider); margin: 1.5rem 0; }
+
+.pkg-items { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.pkg-item {
+  font-size: 0.87rem; color: var(--ink-soft);
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  line-height: 1.4;
+}
+.pkg-item::before { content: '✓'; color: var(--forest); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+.pkg-cta {
+  display: block; text-align: center;
+  margin-top: 2rem;
+  padding: 0.85rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600; font-size: 0.88rem;
+  transition: all 0.3s;
+  border: 1.5px solid var(--divider);
+  color: var(--ink);
+}
+.pkg-cta:hover { border-color: var(--amber); color: var(--amber); }
+.pkg-cta.cta-filled {
+  background: var(--amber); border-color: var(--amber); color: white;
+}
+.pkg-cta.cta-filled:hover { background: var(--amber-dk); border-color: var(--amber-dk); }
+
+/* ===== BOOKS WORKED ON ===== */
+#books-worked { background: var(--paper); }
+
+.books-showcase {
+  margin-top: 3rem;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 420px;
+}
+.books-showcase img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.books-showcase-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(15,14,12,0.85) 0%, rgba(15,14,12,0.4) 50%, transparent 100%);
+  display: flex; align-items: center;
+  padding: 3rem 4rem;
+}
+.books-showcase-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700; color: var(--paper);
+  line-height: 1.15; margin-bottom: 1rem;
+  font-style: italic;
+}
+.books-showcase-text p {
+  font-size: 0.92rem; color: rgba(250,247,242,0.65);
+  line-height: 1.7; max-width: 420px; margin-bottom: 1.8rem;
+}
+
+.book-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.book-tag {
+  background: rgba(200,136,42,0.25);
+  border: 1px solid rgba(200,136,42,0.4);
+  color: var(--amber-lt);
+  font-size: 0.75rem; font-weight: 600;
+  padding: 0.3rem 0.8rem; border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== PROCESS ===== */
+#process { background: var(--paper-2); }
+
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; margin-top: 3.5rem;
+}
+
+.process-step {
+  position: relative;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 2rem 1.8rem;
+  border: 1px solid var(--divider);
+  transition: all 0.35s;
+}
+.process-step:hover { transform: translateY(-5px); box-shadow: var(--shadow-sm); }
+
+.process-step::after {
+  content: '→';
+  position: absolute;
+  right: -18px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--amber);
+  font-size: 1.2rem;
+  z-index: 1;
+}
+.process-step:last-child::after { display: none; }
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700;
+  color: rgba(200,136,42,0.12);
+  line-height: 1; margin-bottom: 0.8rem;
+}
+.step-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.6rem;
+}
+.step-desc { font-size: 0.83rem; color: var(--dust); line-height: 1.65; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials { background: var(--ink); }
+#testimonials .section-h2 { color: var(--paper); }
+#testimonials .section-label { color: var(--amber); }
+
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3.5rem;
+}
+
+.testi-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200,136,42,0.15);
+  border-radius: 14px; padding: 2rem;
+  transition: all 0.3s;
+}
+.testi-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(200,136,42,0.35); }
+
+.testi-stars { color: var(--amber); font-size: 0.88rem; letter-spacing: 2px; margin-bottom: 1rem; }
+
+.testi-big-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; color: var(--amber);
+  line-height: 0.7; margin-bottom: 0.8rem;
+  opacity: 0.6;
+}
+
+.testi-text {
+  font-size: 0.91rem; color: rgba(250,247,242,0.65);
+  line-height: 1.8; font-style: italic;
+  margin-bottom: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+}
+
+.testi-author { display: flex; align-items: center; gap: 0.9rem; }
+.testi-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--amber-dk));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.testi-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 700; color: var(--paper);
+}
+.testi-role { font-size: 0.76rem; color: rgba(250,247,242,0.4); margin-top: 1px; }
+
+/* ===== CONTACT ===== */
+#contact { background: var(--paper); }
+
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.3fr;
+  gap: 5rem; margin-top: 3.5rem; align-items: start;
+}
+
+.contact-left h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.contact-left p { font-size: 0.92rem; color: var(--dust); line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300; }
+
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.2rem;
+  padding: 1rem 1.2rem;
+  background: var(--paper-2);
+  border-radius: 10px;
+  border: 1px solid var(--divider);
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.contact-item:hover { border-color: var(--amber); background: rgba(200,136,42,0.06); }
+
+.ci-icon {
+  width: 40px; height: 40px;
+  background: rgba(200,136,42,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.ci-label { font-size: 0.72rem; color: var(--dust); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.ci-value { font-size: 0.92rem; color: var(--ink); font-weight: 500; margin-top: 1px; }
+
+.contact-form {
+  background: var(--white);
+  border-radius: 16px; padding: 2.8rem;
+  border: 1px solid var(--divider);
+  box-shadow: var(--shadow-sm);
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 1.8rem;
+}
+
+.form-group { margin-bottom: 1.3rem; }
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--ink-soft); letter-spacing: 0.3px; margin-bottom: 0.45rem;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  background: var(--paper);
+  border: 1.5px solid var(--divider);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(200,136,42,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-submit {
+  width: 100%;
+  background: var(--ink); color: var(--paper);
+  border: none; padding: 1rem;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+  letter-spacing: 0.4px;
+}
+.form-submit:hover { background: var(--amber); transform: translateY(-1px); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(200,136,42,0.2);
+  padding: 2.5rem 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--paper); text-decoration: none;
+}
+.footer-brand span { color: var(--amber); }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a { color: rgba(250,247,242,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--amber); }
+.footer-copy { font-size: 0.78rem; color: rgba(250,247,242,0.3); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0; transform: translateY(35px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .packages-grid { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .process-step::after { display: none; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 5%; }
+  .nav-links { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--divider); flex-direction: column; padding: 2rem; gap: 1.5rem; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+
+  #home { grid-template-columns: 1fr; padding-top: 90px; gap: 3rem; }
+  #home::before { font-size: 200px; opacity: 0.04; }
+  .hero-right { order: -1; }
+  .books-frame { max-width: 300px; }
+  .float-card { display: none; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-quote-badge { position: static; margin-top: 1rem; max-width: 100%; }
+
+  .packages-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+
+  section { padding: 70px 5%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">Ridwan<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Start Your Book Project</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Ghostwriter & Book Marketing Specialist</div>
+    <h1 class="hero-h1">
+      Turn Your <em>Ideas</em> Into a<br>
+      <span class="underline-word">Published</span> Book That<br>
+      Opens Doors
+    </h1>
+    <p class="hero-desc">
+      I help entrepreneurs, founders, and professionals transform their expertise into professionally written, strategically marketed books — without spending months staring at a blank page.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-ink">Start Your Book Project →</a>
+      <a href="#services" class="btn-ghost">View Packages</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Authors Served</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">200+</div>
+        <div class="hero-stat-label">Books Published</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5★</div>
+        <div class="hero-stat-label">Client Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="books-frame">
+      <div class="deco-corner"></div>
+      <div class="deco-corner deco-corner-br"></div>
+      <div class="books-main-img">
+        <img src="_books.jfif" alt="Books worked on by Ridwan Oladosu">
+        <div class="books-overlay-grad"></div>
+        <div class="books-caption">A selection of titles published & marketed by Ridwan Oladosu</div>
+      </div>
+      <div class="float-card float-card-1">
+        <div class="fc-num">3.5×</div>
+        <div class="fc-label">Avg. Sales Increase</div>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="fc-num">#1</div>
+        <div class="fc-label">Amazon Category Rank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-h2">The Writer Behind Your <em>Voice</em></h2>
+
+  <div class="about-grid">
+    <div class="about-img-col reveal">
+      <div class="about-img-wrap">
+        <img src="_books.jfif" alt="Books Ridwan has published">
+      </div>
+      <div class="about-quote-badge">
+        "Your story deserves to be told — and told well."
+      </div>
+    </div>
+
+    <div class="about-text reveal reveal-delay-2">
+      <p>I'm <strong>Ridwan Oladosu</strong>, a professional ghostwriter and Book Marketing & Publishing Optimization Specialist. I work at the intersection of storytelling and strategy — helping knowledge-rich professionals who have a powerful message but don't have the time or writing experience to communicate it in book form.</p>
+      <p>My writing philosophy is simple: <strong>your book should sound like you on your best day.</strong> That means I go deep — through interviews, research, and close collaboration — to capture your authentic voice, your hard-earned insights, and the stories that only you can tell.</p>
+      <p>Beyond ghostwriting, I specialize in Amazon KDP optimization, professional book formatting, cover design, and building complete launch and sales strategies that give your book a real commercial life — not just a personal milestone.</p>
+      <p>Whether you're writing your first book or scaling a publishing portfolio, I bring <strong>precision, professionalism, and a results-first mindset</strong> to every project.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🖊️</div>
+          <div class="pillar-title">Voice Capture</div>
+          <div class="pillar-desc">Your book reads like you wrote it yourself — because it captures how you think</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <div class="pillar-title">Market Strategy</div>
+          <div class="pillar-desc">Every book is positioned to reach the right readers and drive real sales</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚡</div>
+          <div class="pillar-title">Fast Turnaround</div>
+          <div class="pillar-desc">Efficient processes mean your manuscript is ready without indefinite delays</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔒</div>
+          <div class="pillar-title">Full Confidentiality</div>
+          <div class="pillar-desc">Your name, your book. Complete discretion is guaranteed on every project</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKS WORKED ON ===== -->
+<section id="books-worked" style="padding-top: 0; padding-bottom: 80px;">
+  <div class="reveal">
+    <div class="books-showcase">
+      <img src="_books.jfif" alt="Books published and marketed by Ridwan Oladosu">
+      <div class="books-showcase-overlay">
+        <div class="books-showcase-text">
+          <h3>Books I've Published,<br>Marketed & Optimized</h3>
+          <p>From personal development to business strategy, finance to self-help — I've helped authors across genres bring their books to market professionally and profitably.</p>
+          <div class="book-tags">
+            <span class="book-tag">Personal Development</span>
+            <span class="book-tag">Business & Finance</span>
+            <span class="book-tag">Self-Help</span>
+            <span class="book-tag">Mindset & Psychology</span>
+            <span class="book-tag">Leadership</span>
+            <span class="book-tag">Entrepreneurship</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-label">Packages & Pricing</div>
+  <h2 class="section-h2">Choose the <em>Right Package</em> for Your Book</h2>
+  <p class="section-sub">Whether you're just getting started or need a full-service publishing partner, there's a package tailored to where you are in your author journey.</p>
+
+  <div class="packages-grid">
+
+    <!-- STARTER -->
+    <div class="pkg-card reveal">
+      <div class="pkg-name">Starter Package</div>
+      <div class="pkg-tagline">Perfect for first-time authors who need a strong writing foundation and professional presentation.</div>
+      <hr class="pkg-divider">
+      <ul class="pkg-items">
+        <li class="pkg-item">Ghostwriting — up to 15,000 words</li>
+        <li class="pkg-item">1-hour voice discovery interview</li>
+        <li class="pkg-item">Outline development & chapter structure</li>
+        <li class="pkg-item">1 round of revisions included</li>
+        <li class="pkg-item">Professional eBook formatting (ePub/PDF)</li>
+        <li class="pkg-item">Basic Amazon KDP upload setup</li>
+        <li class="pkg-item">Keyword research for KDP listing</li>
+        <li class="pkg-item">Delivery in 3–4 weeks</li>
+      </ul>
+      <a href="#contact" class="pkg-cta">Get Started →</a>
+    </div>
+
+    <!-- STANDARD (FEATURED) -->
+    <div class="pkg-card featured reveal reveal-delay-1">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Standard Package</div>
+      <div class="pkg-tagline">For serious authors ready for a complete, launch-ready book with marketing muscle.</div>
+      <hr class="pkg-divider">
+      <ul class="pkg-items">
+        <li class="pkg-item">Ghostwriting — up to 35,000 words</li>
+        <li class="pkg-item">2 voice discovery sessions (deep-dive)</li>
+        <li class="pkg-item">Full outline, structure & chapter plan</li>
+        <li class="pkg-item">3 rounds of revisions included</li>
+        <li class="pkg-item">Print & eBook formatting (all formats)</li>
+        <li class="pkg-item">Professional book cover design</li>
+        <li class="pkg-item">Full Amazon KDP optimization</li>
+        <li class="pkg-item">Book launch promotion strategy</li>
+        <li class="pkg-item">Author bio & back cover copy</li>
+        <li class="pkg-item">Delivery in 6–8 weeks</li>
+      </ul>
+      <a href="#contact" class="pkg-cta cta-filled">Start This Package →</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pkg-card reveal reveal-delay-2">
+      <div class="pkg-name">Premium Package</div>
+      <div class="pkg-tagline">The complete author system — writing, publishing, marketing, and brand building all in one.</div>
+      <hr class="pkg-divider">
+      <ul class="pkg-items">
+        <li class="pkg-item">Ghostwriting — up to 60,000 words</li>
+        <li class="pkg-item">Unlimited voice discovery sessions</li>
+        <li class="pkg-item">Research, interviews & content sourcing</li>
+        <li class="pkg-item">Unlimited revisions until 100% satisfied</li>
+        <li class="pkg-item">Full professional formatting (all formats)</li>
+        <li class="pkg-item">Premium book cover + interior design</li>
+        <li class="pkg-item">Full KDP & IngramSpark optimization</li>
+        <li class="pkg-item">Complete book launch campaign</li>
+        <li class="pkg-item">Author website (4-page, ready to publish)</li>
+        <li class="pkg-item">Email sales funnel setup (5 emails)</li>
+        <li class="pkg-item">ARC reader campaign coordination</li>
+        <li class="pkg-item">3 months post-launch support</li>
+      </ul>
+      <a href="#contact" class="pkg-cta">Get Premium →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-h2">A Professional Writing <em>Workflow</em> That Delivers</h2>
+  <p class="section-sub">From our first conversation to your final published book, every step is structured for quality, clarity, and your complete confidence.</p>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">💡</div>
+      <div class="step-title">Idea Discovery</div>
+      <div class="step-desc">We begin with a deep-dive session to uncover your core message, target reader, unique insights, and the transformation your book will deliver. This is where your book is born.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Outline Development</div>
+      <div class="step-desc">I build a detailed, strategic chapter-by-chapter outline — mapping the reader's journey from problem to solution, ensuring the book flows with purpose and keeps readers turning pages.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-icon">✍️</div>
+      <div class="step-title">The Writing Process</div>
+      <div class="step-desc">Drawing from your interviews, notes, and voice, I write the full manuscript — capturing your authentic tone, weaving in your stories, and translating your expertise into compelling content.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-icon">✨</div>
+      <div class="step-title">Revision & Refinement</div>
+      <div class="step-desc">We review together, refine until every sentence earns its place, then move to professional formatting, cover design, and publishing — delivering a finished book you're genuinely proud of.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="section-label">Client Reviews</div>
+  <h2 class="section-h2">What Authors Are <em>Saying</em></h2>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-big-quote">"</div>
+      <p class="testi-text">Ridwan captured my voice so perfectly that even my closest colleagues couldn't tell I didn't write it myself. The book launched to #1 in its category within two weeks. Incredible work.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Adaeze N.</div>
+          <div class="testi-role">Business Coach & First-Time Author</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-big-quote">"</div>
+      <p class="testi-text">I had the ideas but couldn't find the words. Ridwan turned three notebooks of scattered thoughts into a 40,000-word manuscript that reads like I've been a professional writer my whole life.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">T</div>
+        <div>
+          <div class="testi-name">Tunde A.</div>
+          <div class="testi-role">Entrepreneur & Startup Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-big-quote">"</div>
+      <p class="testi-text">From ghostwriting to KDP optimization to my author website — Ridwan handled everything. My book has generated more consulting leads in 3 months than my LinkedIn in 3 years. Hire him immediately.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div>
+          <div class="testi-name">Fatimah K.</div>
+          <div class="testi-role">Finance Consultant & Author</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-h2">Ready to Write Your <em>Book?</em></h2>
+
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <h3>Let's Build Something Worth Reading</h3>
+      <p>Whether you have a fully formed idea or just a feeling that you have a book inside you — reach out. We'll talk through your vision and find the best path to get it published.</p>
+
+      <a href="mailto:realdoe1875@gmail.com" class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-value">realdoe1875@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="tel:+2347053275804" class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone / WhatsApp</div>
+          <div class="ci-value">+234 705 327 5804</div>
+        </div>
+      </a>
+
+      <a href="https://www.facebook.com/Real Doe" target="_blank" class="contact-item">
+        <div class="ci-icon">📘</div>
+        <div>
+          <div class="ci-label">Facebook</div>
+          <div class="ci-value">Real Doe</div>
+        </div>
+      </a>
+
+      <a href="mailto:hollathemonth07@gmail.com" class="contact-item">
+        <div class="ci-icon">💼</div>
+        <div>
+          <div class="ci-label">LinkedIn</div>
+          <div class="ci-value">hollathemonth07@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/real.doe2110" target="_blank" class="contact-item">
+        <div class="ci-icon">📸</div>
+        <div>
+          <div class="ci-label">Instagram</div>
+          <div class="ci-value">@real.doe2110</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-title">Start Your Book Project</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Package of Interest</label>
+        <select>
+          <option value="">Select a package...</option>
+          <option>Starter Package (Ghostwriting Foundations)</option>
+          <option>Standard Package (Complete Launch-Ready Book)</option>
+          <option>Premium Package (Full Author System)</option>
+          <option>Book Marketing / KDP Optimization Only</option>
+          <option>Not Sure — Let's Talk</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Me About Your Book Idea</label>
+        <textarea placeholder="What's your book about? Who is it for? Where are you in the process?"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! Ridwan will respond within 24 hours.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <a href="#home" class="footer-brand">Ridwan<span>.</span>Oladosu</a>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Ridwan Oladosu · All Rights Reserved</p>
+</footer>
+
+<script>
+// Nav scroll shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
